@@ -29,6 +29,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setLang(detectLanguage());
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  }, [lang]);
+
   const toggle = useCallback(() => {
     setLang((prev) => {
       const next = prev === "pt" ? "en" : "pt";

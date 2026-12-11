@@ -50,3 +50,29 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-border-light);
 }
+
+.project-dialog::backdrop {
+  background-color: rgb(9 9 11 / 0.82);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes project-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.project-dialog[open] {
+  animation: project-dialog-enter 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-dialog[open] {
+    animation: none;
+  }
+}

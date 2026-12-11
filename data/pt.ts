@@ -91,30 +91,125 @@ export const pt: Dict = {
   },
   projects: {
     title: "Projetos",
+    intro: "Produtos que desenvolvo de ponta a ponta.",
+    viewDetails: "Ver detalhes",
+    comingSoonTitle: "Próximos projetos",
+    comingSoonText:
+      "Novos produtos próprios entram aqui conforme ficam prontos.",
+    modal: {
+      close: "Fechar detalhes do projeto",
+      overview: "Sobre o projeto",
+      motivation: "Motivação",
+      challenges: "Desafios e soluções",
+      stack: "Stack",
+      links: "Links",
+      problem: "Problema",
+      solution: "Solução",
+    },
     list: [
       {
-        name: "Otimização NgRx",
-        desc: "Refatorei o gerenciamento de estado Angular/NgRx, reduzindo requisições ao backend em 72%. Implementei estratégias de cache e otimizei seletores para minimizar chamadas de API redundantes.",
-      },
-      {
-        name: "Microfrontend Module Federation",
-        desc: "Mantive repositório remoteEntry para migrar componentes para versões recentes do Angular enquanto o shell permanecia na v15. Migração incremental sem reescrita completa.",
-      },
-      {
-        name: "Sistema de Busca TSVECTOR",
-        desc: "Otimizei sistema de busca migrando API para PostgreSQL com TSVECTOR. Eliminei 100% das reclamações de performance e reduzi custos de banco em 80%.",
-      },
-      {
-        name: "Fluxo de Assinatura Digital",
-        desc: "Desenvolvi funcionalidade de assinatura digital com modelagem de dados, frontend Angular e ETL para sincronização.",
-      },
-      {
-        name: "API OCR com Flask e SQS",
-        desc: "Construí API OCR de produção processando PDFs via SQS. Processamento em lotes para busca de termos em anexos de processos.",
-      },
-      {
-        name: "Geração Documentos Step Functions",
-        desc: "Orquestração serverless com Step Functions para geração e renderização de documentos com templates configuráveis.",
+        slug: "openoju",
+        name: "OpenOju",
+        tagline: "Olhos abertos para o que a câmera viu.",
+        description:
+          "Plataforma self-hosted e open-source para analisar movimentação em vídeos de câmeras de segurança e revisar eventos em uma UI multi-organização.",
+        status: "Open source · Apache-2.0",
+        heroAlt:
+          "Tela de detalhe do vídeo no OpenOju, com player, linha do tempo e eventos detectados.",
+        overview: [
+          "O OpenOju recebe vídeos de câmeras de segurança, gera proxies para playback no navegador e analisa movimentação de forma assíncrona. O resultado são eventos revisáveis com thumbnail no ponto médio, clipe, score e status — tudo self-hosted, com a mídia sob controle de quem opera.",
+          "A plataforma é multi-organização: sessão opaca e CSRF, SSO OIDC, API keys, permissões locais, storage S3/MinIO, webhooks assinados, retenção e fluxos de LGPD/Marco Civil. É distribuída sob Apache-2.0 e provisionável em Kubernetes na AWS, GCP, Azure ou Magalu Cloud.",
+        ],
+        motivation: [
+          "Câmeras de segurança gravam horas de vídeo, mas o sinal útil é raro. Encontrar os momentos de movimento manualmente é lento, e as alternativas de mercado normalmente exigem enviar gravações para a nuvem de terceiros. Eu queria uma ferramenta que rodasse na minha própria infraestrutura, sem reconhecimento facial e com controles claros de retenção e privacidade.",
+          "O OpenOju começou como uma aplicação local single-user e evoluiu para uma plataforma self-hosted que uma empresa consiga operar como produto interno — do Docker Compose ao Kubernetes multi-cloud. Foi também uma forma de exercitar o ciclo completo de engenharia: produto, backend, frontend, análise de vídeo, infraestrutura, compliance e documentação.",
+        ],
+        highlights: [
+          { value: "~2,4×", label: "mais rápido no decode com VAAPI" },
+          { value: "3", label: "idiomas na documentação" },
+          { value: "Apache-2.0", label: "licença open source" },
+        ],
+        challenges: [
+          {
+            title: "Encontrar movimento em horas de vídeo",
+            problem:
+              "Câmeras de segurança geram horas de gravação, mas o sinal útil é raro. Procurar manualmente é lento e não escala.",
+            solution:
+              "Pipeline em OpenCV com MOG2 e diferença entre frames, máscaras por perfil de câmera, supressão de mudança global de luz e agregação temporal com histerese. O decode usa VAAPI quando disponível, com fallback para CPU — cerca de 2,4× mais rápido no benchmark.",
+            tech: ["OpenCV", "FFmpeg", "VAAPI"],
+          },
+          {
+            title: "Processar vídeos sem bloquear a API",
+            problem:
+              "Análise de vídeo é pesada e não pode competir com as requisições do catálogo.",
+            solution:
+              "Fila de jobs no Postgres, worker dedicado e progresso em tempo real via SSE. O outbox transacional alimenta webhooks assinados com HMAC, retry e proteção SSRF.",
+            tech: ["FastAPI", "PostgreSQL", "SSE"],
+          },
+          {
+            title: "Isolar organizações e proteger dados sensíveis",
+            problem:
+              "O produto precisava servir várias organizações sem misturar mídia, metadados ou permissões.",
+            solution:
+              "Sessão opaca com cookie HttpOnly e CSRF, senha em Argon2id, API keys com HMAC-SHA256 e grupos de permissão locais. Todas as queries são escopadas por organização; audit logs e access logs completam a rastreabilidade.",
+            tech: ["FastAPI", "PostgreSQL", "OIDC"],
+          },
+          {
+            title: "Rodar em qualquer nuvem ou on-premise",
+            problem:
+              "Cada cliente tem uma infraestrutura diferente, e o produto não podia depender de um único provedor.",
+            solution:
+              "MinIO/S3 com multipart presigned e Azure Blob nativo. O deploy vai de Docker Compose a um chart Helm endurecido, com stacks Terraform para AWS, GCP, Azure e Magalu e um wizard que gera values, tfvars, Secret e runbook.",
+            tech: ["Docker", "Kubernetes", "Helm", "Terraform", "MinIO/S3"],
+          },
+          {
+            title: "Atender LGPD e Marco Civil",
+            problem:
+              "Vídeos de câmeras são dados sensíveis e exigem retenção, rastreabilidade e resposta ao titular.",
+            solution:
+              "Retenção configurável por tipo de dado, legal hold, DSR com formulário público e documentação de ROPA, RIPD, DPA e subprocessadores versionada no repositório.",
+            tech: ["PostgreSQL", "FastAPI"],
+          },
+          {
+            title: "Documentar em três idiomas",
+            problem:
+              "A documentação precisava acompanhar o produto em pt-BR, inglês e chinês sem duplicar manutenção.",
+            solution:
+              "Site Astro/Starlight com 43 páginas por locale, busca Pagefind segmentada e prints gerados de uma demo isolada com mídia sintética. O deploy no GitHub Pages roda no Actions.",
+            tech: ["Astro", "Starlight", "Pagefind", "GitHub Actions"],
+          },
+        ],
+        stack: [
+          "Angular 22",
+          "TypeScript",
+          "Tailwind CSS v4",
+          "FastAPI",
+          "Python 3.12",
+          "OpenCV",
+          "FFmpeg",
+          "PostgreSQL",
+          "SQLAlchemy",
+          "Alembic",
+          "MinIO/S3",
+          "OIDC",
+          "Docker",
+          "Kubernetes",
+          "Helm",
+          "Terraform",
+          "GitHub Actions",
+          "Astro/Starlight",
+        ],
+        cardTech: ["Angular", "FastAPI", "OpenCV", "PostgreSQL", "Kubernetes"],
+        links: [
+          {
+            label: "Documentação",
+            href: "https://pedromdev.github.io/openoju/",
+          },
+          {
+            label: "GitHub",
+            href: "https://github.com/pedromdev/openoju",
+          },
+        ],
       },
     ],
   },
