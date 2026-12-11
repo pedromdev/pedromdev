@@ -27,7 +27,24 @@ export const pt: Dict = {
     title: "Experiência",
     jobs: [
       {
-        role: "Engenheiro de Software Pleno",
+        role: "Engenheiro de Software Sênior",
+        company: "Squid Creators",
+        period: "Dez 2026 – Atual",
+        items: [],
+      },
+      {
+        role: "Desenvolvedor Full Stack Sênior",
+        company: "Grupo Portfolio · Pague Menos",
+        period: "Set 2026 – Nov 2026",
+        items: [
+          "Desenvolvi APIs e serviços backend em .NET com PostgreSQL para a plataforma de campanhas de CRM da Pague Menos",
+          "Construí o backoffice e a página pública das campanhas em React + TypeScript, com autenticação corporativa e design system",
+          "Atuei de ponta a ponta — contrato, banco, serviços assíncronos, frontends, AWS e operação — com foco em confiabilidade e privacidade",
+          "Implementei testes automatizados e validações ponta a ponta dos fluxos de cadastro, consentimento e acompanhamento",
+        ],
+      },
+      {
+        role: "Engenheiro de Software",
         company: "Aprova Digital (GovTech)",
         period: "Jul 2021 – Mai 2026",
         items: [

@@ -27,7 +27,24 @@ export const en: Dict = {
     title: "Experience",
     jobs: [
       {
-        role: "Software Engineer II",
+        role: "Senior Software Engineer",
+        company: "Squid Creators",
+        period: "Dec 2026 – Present",
+        items: [],
+      },
+      {
+        role: "Senior Full Stack Developer",
+        company: "Grupo Portfolio · Pague Menos",
+        period: "Sep 2026 – Nov 2026",
+        items: [
+          "Built .NET backend APIs and services with PostgreSQL for Pague Menos' CRM campaign platform",
+          "Built the backoffice and public campaign page in React + TypeScript, with corporate authentication and design system integration",
+          "Worked end to end — contract, database, async services, frontends, AWS, and operations — with a focus on reliability and privacy",
+          "Implemented automated tests and end-to-end validation for signup, consent, and tracking flows",
+        ],
+      },
+      {
+        role: "Software Engineer",
         company: "Aprova Digital (GovTech)",
         period: "Jul 2021 – May 2026",
         items: [
